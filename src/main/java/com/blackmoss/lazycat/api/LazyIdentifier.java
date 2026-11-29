@@ -78,8 +78,12 @@ public final class LazyIdentifier {
         return getItemTag(ResourceLocation.fromNamespaceAndPath(namespace, path));
     }
 
-    public static TagKey<Item> getItemTag(String path) {
+    public static TagKey<Item> getCommonItemTag(String path) {
         return getItemTag("c", path);
+    }
+
+    public static TagKey<Item> getDefaultItemTag(String path) {
+        return getItemTag(ResourceLocation.withDefaultNamespace(path));
     }
 
     public static TagKey<Block> getBlockTag(ResourceLocation id) {
@@ -88,10 +92,6 @@ public final class LazyIdentifier {
 
     public static TagKey<Block> getBlockTag(String namespace, String path) {
         return getBlockTag(ResourceLocation.fromNamespaceAndPath(namespace, path));
-    }
-
-    public static TagKey<Block> getBlockTag(String path) {
-        return getBlockTag("c", path);
     }
 
     public static TagKey<Block> getCommonBlockTag(String path) {
