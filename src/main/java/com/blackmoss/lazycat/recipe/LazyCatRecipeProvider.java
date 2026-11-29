@@ -233,7 +233,8 @@ public abstract class LazyCatRecipeProvider extends RecipeProvider {
                         " D ")
                 .define('L', sapling)
                 .define('B', Items.BONE_MEAL)
-                .define('D', Items.DEAD_BUSH);
+                .define('D', Items.DEAD_BUSH)
+                .category(RecipeCategory.BUILDING_BLOCKS);
     }
 
     protected ShapedBuilder minecart(ItemLike minecartItem, ItemLike material) {
