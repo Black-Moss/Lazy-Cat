@@ -1,6 +1,14 @@
-![CurseForge Downloads](https://img.shields.io/curseforge/dt/1806291?style=for-the-badge&logo=curseforge)
-![Modrinth Downloads](https://img.shields.io/modrinth/dt/EXgu3Zk0?style=for-the-badge&logo=modrinth)
-![GitHub last commit](https://img.shields.io/github/last-commit/Black-Moss/Lazy-Cat?style=for-the-badge&logo=github)
+<div align="center">
+<a href="https://www.curseforge.com/minecraft/mc-mods/lazy-cat">
+  <img src="https://img.shields.io/curseforge/dt/1806291?style=for-the-badge&logo=curseforge&color=%23F16436"/>
+</a>
+<a href="https://modrinth.com/mod/lazy-cat">
+  <img src="https://img.shields.io/modrinth/dt/EXgu3Zk0?style=for-the-badge&logo=modrinth&color=%2300AF5C"/>
+</a>
+<a href="https://github.com/Black-Moss/Lazy-Cat">
+  <img src="https://img.shields.io/github/last-commit/Black-Moss/Lazy-Cat?style=for-the-badge&logo=github&color=%23181717"/>
+</a>
+</div>
 
 # Lazy Cat
 
