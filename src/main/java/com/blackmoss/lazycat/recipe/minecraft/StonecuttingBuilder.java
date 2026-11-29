@@ -26,6 +26,11 @@ public final class StonecuttingBuilder extends AbstractRecipeBuilder<Stonecuttin
         return this;
     }
 
+    @Override
+    protected String defaultFolder() {
+        return "stonecutting";
+    }
+
     public StonecuttingBuilder input(Object source) {
         Objects.requireNonNull(source, "source");
         LazyIngredient ingredient = LazyIngredient.from(source);
