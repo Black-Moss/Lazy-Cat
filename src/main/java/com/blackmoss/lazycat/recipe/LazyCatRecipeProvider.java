@@ -227,7 +227,7 @@ public abstract class LazyCatRecipeProvider extends RecipeProvider {
                 .category(RecipeCategory.TOOLS);
     }
 
-    protected ShapedBuilder tree(ItemLike leaves, ItemLike sapling) {
+    protected ShapedBuilder tree(ItemLike sapling, ItemLike leaves) {
         return shaped(leaves)
                 .pattern("LBL",
                         " D ")
@@ -237,8 +237,8 @@ public abstract class LazyCatRecipeProvider extends RecipeProvider {
                 .category(RecipeCategory.BUILDING_BLOCKS);
     }
 
-    protected ShapedBuilder minecart(ItemLike minecartItem, ItemLike material) {
-        return shaped(minecartItem)
+    protected ShapedBuilder minecart(ItemLike minecart, ItemLike material) {
+        return shaped(minecart)
                 .pattern("IMI",
                         "III")
                 .define('I', Items.IRON_INGOT)

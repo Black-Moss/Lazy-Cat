@@ -166,7 +166,7 @@ public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> 
     public B idForm(Object form) {
         Objects.requireNonNull(form, "form");
         String label = form instanceof String text ? text : LazyIngredient.from(form).label();
-        return id(defaultIdPath() + "_from_" + sanitize(label));
+        return id("%s_from_%s".formatted(defaultIdPath(), sanitize(label)));
     }
 
     public B unlockedBy(String name, Criterion<?> criterion) {
@@ -217,17 +217,17 @@ public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> 
         if (folder.isEmpty() || target.getPath().startsWith(folder + "/")) {
             return target;
         }
-        return Identifier.fromNamespaceAndPath(target.getNamespace(), folder + "/" + target.getPath());
+        return Identifier.fromNamespaceAndPath(target.getNamespace(), "%s/%s".formatted(folder, target.getPath()));
     }
 
     protected final String decoratePath(String path) {
         Objects.requireNonNull(path, "path");
         String decorated = path;
         if (suffix != null && !suffix.isEmpty()) {
-            decorated = decorated + "_" + suffix;
+            decorated = "%s_%s".formatted(decorated, suffix);
         }
         if (folder != null && !folder.isEmpty()) {
-            decorated = folder + "/" + decorated;
+            decorated = "%s/%s".formatted(folder, decorated);
         }
         return decorated;
     }
