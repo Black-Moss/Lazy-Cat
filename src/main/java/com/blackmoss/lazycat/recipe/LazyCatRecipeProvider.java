@@ -125,11 +125,11 @@ public abstract class LazyCatRecipeProvider extends RecipeProvider {
         return (new RecipeGroupBuilder(this.shaped(sword).pattern("M", "M", "S").define('M', material).define('S', Items.STICK), this.shaped(pickaxe).pattern("MMM", " S ", " S ").define('M', material).define('S', Items.STICK), this.shaped(axe).pattern("MM", "MS", " S").define('M', material).define('S', Items.STICK), this.shaped(shovel).pattern("M", "S", "S").define('M', material).define('S', Items.STICK), this.shaped(hoe).pattern("MM", " S", " S").define('M', material).define('S', Items.STICK))).category(RecipeCategory.TOOLS);
     }
 
-    protected ShapedBuilder tree(ItemLike leaves, ItemLike sapling) {
+    protected ShapedBuilder tree(ItemLike sapling, ItemLike leaves) {
         return this.shaped(leaves).pattern("LBL", " D ").define('L', sapling).define('B', Items.BONE_MEAL).define('D', Items.DEAD_BUSH).category(RecipeCategory.BUILDING_BLOCKS);
     }
 
-    protected ShapedBuilder minecart(ItemLike minecartItem, ItemLike material) {
-        return this.shaped(minecartItem).pattern("IMI", "III").define('I', Items.IRON_INGOT).define('M', material).category(RecipeCategory.TRANSPORTATION);
+    protected ShapedBuilder minecart(ItemLike minecart, ItemLike material) {
+        return this.shaped(minecart).pattern("IMI", "III").define('I', Items.IRON_INGOT).define('M', material).category(RecipeCategory.TRANSPORTATION);
     }
 }

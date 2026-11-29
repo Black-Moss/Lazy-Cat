@@ -168,7 +168,7 @@ public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> 
     public B idForm(Object form) {
         Objects.requireNonNull(form, "form");
         String label = form instanceof String text ? text : LazyIngredient.from(form).label();
-        return id(defaultIdPath() + "_from_" + sanitize(label));
+        return id("%s_from_%s".formatted(defaultIdPath(), sanitize(label)));
     }
 
     public B unlockedBy(String name, Criterion<?> criterion) {
@@ -211,17 +211,17 @@ public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> 
         if (name.isEmpty() || target.getPath().startsWith(name + "/")) {
             return target;
         }
-        return ResourceLocation.fromNamespaceAndPath(target.getNamespace(), name + "/" + target.getPath());
+        return ResourceLocation.fromNamespaceAndPath(target.getNamespace(), "%s/%s".formatted(name, target.getPath()));
     }
 
     protected final String decoratePath(String path) {
         Objects.requireNonNull(path, "path");
         String decorated = path;
         if (suffix != null && !suffix.isEmpty()) {
-            decorated = decorated + "_" + suffix;
+            decorated = "%s_%s".formatted(decorated, suffix);
         }
         if (folder != null && !folder.isEmpty()) {
-            decorated = folder + "/" + decorated;
+            decorated = "%s/%s".formatted(folder, decorated);
         }
         return decorated;
     }
@@ -251,7 +251,7 @@ public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> 
                 .rewards(AdvancementRewards.Builder.recipe(id))
                 .requirements(AdvancementRequirements.Strategy.OR);
         applyCriteria(builder::addCriterion);
-        return builder.build(id.withPrefix("recipes/" + category().getFolderName() + "/"));
+        return builder.build(id.withPrefix("recipes/%s/".formatted(category().getFolderName())));
     }
 
     protected Criterion<?> defaultCriterion() {
