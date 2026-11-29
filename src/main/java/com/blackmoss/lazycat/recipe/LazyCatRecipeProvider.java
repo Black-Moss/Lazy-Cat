@@ -126,7 +126,7 @@ public abstract class LazyCatRecipeProvider extends RecipeProvider {
     }
 
     protected ShapedBuilder tree(ItemLike leaves, ItemLike sapling) {
-        return this.shaped(leaves).pattern("LBL", " D ").define('L', sapling).define('B', Items.BONE_MEAL).define('D', Items.DEAD_BUSH);
+        return this.shaped(leaves).pattern("LBL", " D ").define('L', sapling).define('B', Items.BONE_MEAL).define('D', Items.DEAD_BUSH).category(RecipeCategory.BUILDING_BLOCKS);
     }
 
     protected ShapedBuilder minecart(ItemLike minecartItem, ItemLike material) {
