@@ -10,16 +10,16 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class ItemStackToEnergyBuilder extends AbstractMekanismRecipeBuilder<ItemStackToEnergyBuilder> {
+public final class EnergyConversionBuilder extends AbstractMekanismRecipeBuilder<EnergyConversionBuilder> {
     private Object input;
     private int energyOutput;
 
-    public ItemStackToEnergyBuilder(RecipeContext context) {
+    public EnergyConversionBuilder(RecipeContext context) {
         super(context, null);
     }
 
     @Override
-    protected ItemStackToEnergyBuilder self() {
+    protected EnergyConversionBuilder self() {
         return this;
     }
 
@@ -33,12 +33,12 @@ public final class ItemStackToEnergyBuilder extends AbstractMekanismRecipeBuilde
         return "energy_conversion";
     }
 
-    public ItemStackToEnergyBuilder input(Object source) {
+    public EnergyConversionBuilder input(Object source) {
         this.input = Objects.requireNonNull(source, "input");
         return this;
     }
 
-    public ItemStackToEnergyBuilder energyOutput(int value) {
+    public EnergyConversionBuilder energyOutput(int value) {
         this.energyOutput = value;
         return this;
     }

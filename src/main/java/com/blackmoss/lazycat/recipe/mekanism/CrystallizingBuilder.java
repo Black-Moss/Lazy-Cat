@@ -10,16 +10,16 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class ChemicalCrystallizerBuilder extends AbstractMekanismRecipeBuilder<ChemicalCrystallizerBuilder> {
+public final class CrystallizingBuilder extends AbstractMekanismRecipeBuilder<CrystallizingBuilder> {
     private Object chemical;
     private int chemicalAmount = 1;
 
-    public ChemicalCrystallizerBuilder(RecipeContext context, Object result) {
-        super(context, result);
+    public CrystallizingBuilder(RecipeContext context, Object result) {
+        super(context, Objects.requireNonNull(result, "result"));
     }
 
     @Override
-    protected ChemicalCrystallizerBuilder self() {
+    protected CrystallizingBuilder self() {
         return this;
     }
 
@@ -28,11 +28,11 @@ public final class ChemicalCrystallizerBuilder extends AbstractMekanismRecipeBui
         return "crystallizing";
     }
 
-    public ChemicalCrystallizerBuilder input(Object source) {
+    public CrystallizingBuilder input(Object source) {
         return input(source, chemicalAmount);
     }
 
-    public ChemicalCrystallizerBuilder input(Object source, int amount) {
+    public CrystallizingBuilder input(Object source, int amount) {
         this.chemical = Objects.requireNonNull(source, "chemical");
         this.chemicalAmount = amount;
         return this;

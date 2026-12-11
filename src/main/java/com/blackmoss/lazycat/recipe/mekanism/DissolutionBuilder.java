@@ -10,7 +10,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class ChemicalDissolutionBuilder extends AbstractMekanismRecipeBuilder<ChemicalDissolutionBuilder> {
+public final class DissolutionBuilder extends AbstractMekanismRecipeBuilder<DissolutionBuilder> {
     private Object itemInput;
     private Object chemicalInput;
     private int chemicalInputAmount = 1;
@@ -18,12 +18,12 @@ public final class ChemicalDissolutionBuilder extends AbstractMekanismRecipeBuil
     private int outputAmount = 1;
     private boolean perTick;
 
-    public ChemicalDissolutionBuilder(RecipeContext context) {
+    public DissolutionBuilder(RecipeContext context) {
         super(context, null);
     }
 
     @Override
-    protected ChemicalDissolutionBuilder self() {
+    protected DissolutionBuilder self() {
         return this;
     }
 
@@ -37,32 +37,32 @@ public final class ChemicalDissolutionBuilder extends AbstractMekanismRecipeBuil
         return "processing";
     }
 
-    public ChemicalDissolutionBuilder itemInput(Object source) {
+    public DissolutionBuilder itemInput(Object source) {
         this.itemInput = Objects.requireNonNull(source, "itemInput");
         return this;
     }
 
-    public ChemicalDissolutionBuilder chemicalInput(Object source) {
+    public DissolutionBuilder chemicalInput(Object source) {
         return chemicalInput(source, chemicalInputAmount);
     }
 
-    public ChemicalDissolutionBuilder chemicalInput(Object source, int amount) {
+    public DissolutionBuilder chemicalInput(Object source, int amount) {
         this.chemicalInput = Objects.requireNonNull(source, "chemicalInput");
         this.chemicalInputAmount = amount;
         return this;
     }
 
-    public ChemicalDissolutionBuilder output(Object source) {
+    public DissolutionBuilder output(Object source) {
         return output(source, outputAmount);
     }
 
-    public ChemicalDissolutionBuilder output(Object source, int amount) {
+    public DissolutionBuilder output(Object source, int amount) {
         this.output = Objects.requireNonNull(source, "output");
         this.outputAmount = amount;
         return this;
     }
 
-    public ChemicalDissolutionBuilder perTick(boolean value) {
+    public DissolutionBuilder perTick(boolean value) {
         this.perTick = value;
         return this;
     }

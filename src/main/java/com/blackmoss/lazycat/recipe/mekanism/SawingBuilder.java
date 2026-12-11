@@ -10,17 +10,17 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class SawmillBuilder extends AbstractMekanismRecipeBuilder<SawmillBuilder> {
+public final class SawingBuilder extends AbstractMekanismRecipeBuilder<SawingBuilder> {
     private Object input;
     private Object secondary;
     private double secondaryChance = 1.0;
 
-    public SawmillBuilder(RecipeContext context, Object result) {
-        super(context, result);
+    public SawingBuilder(RecipeContext context, Object result) {
+        super(context, Objects.requireNonNull(result, "result"));
     }
 
     @Override
-    protected SawmillBuilder self() {
+    protected SawingBuilder self() {
         return this;
     }
 
@@ -29,12 +29,12 @@ public final class SawmillBuilder extends AbstractMekanismRecipeBuilder<SawmillB
         return "sawing";
     }
 
-    public SawmillBuilder input(Object source) {
+    public SawingBuilder input(Object source) {
         this.input = Objects.requireNonNull(source, "input");
         return this;
     }
 
-    public SawmillBuilder secondary(Object source, double chance) {
+    public SawingBuilder secondary(Object source, double chance) {
         this.secondary = Objects.requireNonNull(source, "secondary");
         this.secondaryChance = chance;
         return this;

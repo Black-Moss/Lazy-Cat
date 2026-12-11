@@ -10,7 +10,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class FluidChemicalToChemicalBuilder extends AbstractMekanismRecipeBuilder<FluidChemicalToChemicalBuilder> {
+public final class WashingBuilder extends AbstractMekanismRecipeBuilder<WashingBuilder> {
     private Object fluidInput;
     private int fluidInputAmount = 1;
     private Object chemicalInput;
@@ -18,12 +18,12 @@ public final class FluidChemicalToChemicalBuilder extends AbstractMekanismRecipe
     private Object output;
     private int outputAmount = 1;
 
-    public FluidChemicalToChemicalBuilder(RecipeContext context) {
+    public WashingBuilder(RecipeContext context) {
         super(context, null);
     }
 
     @Override
-    protected FluidChemicalToChemicalBuilder self() {
+    protected WashingBuilder self() {
         return this;
     }
 
@@ -37,31 +37,31 @@ public final class FluidChemicalToChemicalBuilder extends AbstractMekanismRecipe
         return "processing";
     }
 
-    public FluidChemicalToChemicalBuilder fluidInput(Object source) {
+    public WashingBuilder fluidInput(Object source) {
         return fluidInput(source, fluidInputAmount);
     }
 
-    public FluidChemicalToChemicalBuilder fluidInput(Object source, int amount) {
+    public WashingBuilder fluidInput(Object source, int amount) {
         this.fluidInput = Objects.requireNonNull(source, "fluidInput");
         this.fluidInputAmount = amount;
         return this;
     }
 
-    public FluidChemicalToChemicalBuilder chemicalInput(Object source) {
+    public WashingBuilder chemicalInput(Object source) {
         return chemicalInput(source, chemicalInputAmount);
     }
 
-    public FluidChemicalToChemicalBuilder chemicalInput(Object source, int amount) {
+    public WashingBuilder chemicalInput(Object source, int amount) {
         this.chemicalInput = Objects.requireNonNull(source, "chemicalInput");
         this.chemicalInputAmount = amount;
         return this;
     }
 
-    public FluidChemicalToChemicalBuilder output(Object source) {
+    public WashingBuilder output(Object source) {
         return output(source, outputAmount);
     }
 
-    public FluidChemicalToChemicalBuilder output(Object source, int amount) {
+    public WashingBuilder output(Object source, int amount) {
         this.output = Objects.requireNonNull(source, "output");
         this.outputAmount = amount;
         return this;

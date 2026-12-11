@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class PressurizedReactionBuilder extends AbstractMekanismRecipeBuilder<PressurizedReactionBuilder> {
+public final class ReactionBuilder extends AbstractMekanismRecipeBuilder<ReactionBuilder> {
     private Object solid;
     private Object fluid;
     private int fluidAmount = 1;
@@ -26,12 +26,12 @@ public final class PressurizedReactionBuilder extends AbstractMekanismRecipeBuil
     private Object chemicalOutput;
     private int chemicalOutputAmount = 1;
 
-    public PressurizedReactionBuilder(RecipeContext context, Object result) {
-        super(context, result);
+    public ReactionBuilder(RecipeContext context, Object result) {
+        super(context, Objects.requireNonNull(result, "result"));
     }
 
     @Override
-    protected PressurizedReactionBuilder self() {
+    protected ReactionBuilder self() {
         return this;
     }
 
@@ -40,41 +40,41 @@ public final class PressurizedReactionBuilder extends AbstractMekanismRecipeBuil
         return "reaction";
     }
 
-    public PressurizedReactionBuilder solid(Object source) {
+    public ReactionBuilder solid(Object source) {
         this.solid = Objects.requireNonNull(source, "solid");
         return this;
     }
 
-    public PressurizedReactionBuilder fluid(Object source) {
+    public ReactionBuilder fluid(Object source) {
         return fluid(source, fluidAmount);
     }
 
-    public PressurizedReactionBuilder fluid(Object source, int amount) {
+    public ReactionBuilder fluid(Object source, int amount) {
         this.fluid = Objects.requireNonNull(source, "fluid");
         this.fluidAmount = amount;
         return this;
     }
 
-    public PressurizedReactionBuilder chemical(Object source) {
+    public ReactionBuilder chemical(Object source) {
         return chemical(source, chemicalAmount);
     }
 
-    public PressurizedReactionBuilder chemical(Object source, int amount) {
+    public ReactionBuilder chemical(Object source, int amount) {
         this.chemical = Objects.requireNonNull(source, "chemical");
         this.chemicalAmount = amount;
         return this;
     }
 
-    public PressurizedReactionBuilder duration(int ticks) {
+    public ReactionBuilder duration(int ticks) {
         this.duration = ticks;
         return this;
     }
 
-    public PressurizedReactionBuilder chemicalOutput(Object source) {
+    public ReactionBuilder chemicalOutput(Object source) {
         return chemicalOutput(source, chemicalOutputAmount);
     }
 
-    public PressurizedReactionBuilder chemicalOutput(Object source, int amount) {
+    public ReactionBuilder chemicalOutput(Object source, int amount) {
         this.chemicalOutput = Objects.requireNonNull(source, "chemicalOutput");
         this.chemicalOutputAmount = amount;
         return this;
@@ -83,14 +83,14 @@ public final class PressurizedReactionBuilder extends AbstractMekanismRecipeBuil
     @SuppressWarnings("unchecked")
     private Holder<Chemical> chemicalHolder(Object source) {
         HolderGetter<Chemical> chemicals = context().registries().lookupOrThrow(MekanismAPI.CHEMICAL_REGISTRY_NAME);
-        if (source instanceof Holder<?> h) {
-            return (Holder<Chemical>) h;
+        if (source instanceof Holder<?> holder) {
+            return (Holder<Chemical>) holder;
         }
-        if (source instanceof ResourceKey<?> k) {
-            return chemicals.getOrThrow((ResourceKey<Chemical>) k);
+        if (source instanceof ResourceKey<?> key) {
+            return chemicals.getOrThrow((ResourceKey<Chemical>) key);
         }
-        if (source instanceof String s) {
-            return chemicals.getOrThrow(ResourceKey.create(MekanismAPI.CHEMICAL_REGISTRY_NAME, Identifier.parse(s)));
+        if (source instanceof String text) {
+            return chemicals.getOrThrow(ResourceKey.create(MekanismAPI.CHEMICAL_REGISTRY_NAME, Identifier.parse(text)));
         }
         throw new IllegalArgumentException("Unsupported Mekanism chemical source: " + source.getClass().getName());
     }

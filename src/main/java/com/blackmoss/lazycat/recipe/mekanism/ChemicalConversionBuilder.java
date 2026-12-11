@@ -2,7 +2,6 @@ package com.blackmoss.lazycat.recipe.mekanism;
 
 import com.blackmoss.lazycat.api.recipe.RecipeContext;
 import com.blackmoss.lazycat.api.recipe.mekanism.AbstractMekanismRecipeBuilder;
-import com.blackmoss.lazycat.api.recipe.mekanism.ItemStackToChemicalType;
 import mekanism.api.datagen.recipe.builder.ItemStackToChemicalRecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceKey;
@@ -11,19 +10,17 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class ItemStackToChemicalBuilder extends AbstractMekanismRecipeBuilder<ItemStackToChemicalBuilder> {
-    private final ItemStackToChemicalType type;
+public final class ChemicalConversionBuilder extends AbstractMekanismRecipeBuilder<ChemicalConversionBuilder> {
     private Object input;
     private Object output;
     private int outputAmount = 1;
 
-    public ItemStackToChemicalBuilder(RecipeContext context, ItemStackToChemicalType type) {
+    public ChemicalConversionBuilder(RecipeContext context) {
         super(context, null);
-        this.type = Objects.requireNonNull(type, "type");
     }
 
     @Override
-    protected ItemStackToChemicalBuilder self() {
+    protected ChemicalConversionBuilder self() {
         return this;
     }
 
@@ -34,19 +31,19 @@ public final class ItemStackToChemicalBuilder extends AbstractMekanismRecipeBuil
 
     @Override
     protected String defaultFolder() {
-        return folderOf(type);
+        return "chemical_conversion";
     }
 
-    public ItemStackToChemicalBuilder input(Object source) {
+    public ChemicalConversionBuilder input(Object source) {
         this.input = Objects.requireNonNull(source, "input");
         return this;
     }
 
-    public ItemStackToChemicalBuilder output(Object source) {
+    public ChemicalConversionBuilder output(Object source) {
         return output(source, outputAmount);
     }
 
-    public ItemStackToChemicalBuilder output(Object source, int amount) {
+    public ChemicalConversionBuilder output(Object source, int amount) {
         this.output = Objects.requireNonNull(source, "output");
         this.outputAmount = amount;
         return this;
@@ -60,21 +57,12 @@ public final class ItemStackToChemicalBuilder extends AbstractMekanismRecipeBuil
         if (output == null) {
             throw new IllegalStateException("requires a chemical output");
         }
-        if (type == null) {
-            throw new IllegalStateException("requires a rotary mode");
-        }
     }
 
     @Override
     protected void build(RecipeOutput output, ResourceKey<Recipe<?>> key) {
-        ItemStackToChemicalRecipeBuilder builder = switch (type) {
-            case CHEMICAL_CONVERSION ->
-                    ItemStackToChemicalRecipeBuilder.chemicalConversion(itemIngredient(input), chemicalTemplate(this.output, outputAmount));
-            case OXIDIZING ->
-                    ItemStackToChemicalRecipeBuilder.oxidizing(itemIngredient(input), chemicalTemplate(this.output, outputAmount));
-            case PIGMENT_EXTRACTING ->
-                    ItemStackToChemicalRecipeBuilder.pigmentExtracting(itemIngredient(input), chemicalTemplate(this.output, outputAmount));
-        };
-        builder.save(output, key.identifier());
+        ItemStackToChemicalRecipeBuilder.chemicalConversion(
+                        itemIngredient(input), chemicalTemplate(this.output, outputAmount))
+                .save(output, key.identifier());
     }
 }

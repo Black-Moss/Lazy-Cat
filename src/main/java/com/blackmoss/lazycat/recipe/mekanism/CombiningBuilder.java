@@ -10,16 +10,16 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class CombinerBuilder extends AbstractMekanismRecipeBuilder<CombinerBuilder> {
+public final class CombiningBuilder extends AbstractMekanismRecipeBuilder<CombiningBuilder> {
     private Object mainItem;
     private Object extra;
 
-    public CombinerBuilder(RecipeContext context, Object result) {
-        super(context, result);
+    public CombiningBuilder(RecipeContext context, Object result) {
+        super(context, Objects.requireNonNull(result, "result"));
     }
 
     @Override
-    protected CombinerBuilder self() {
+    protected CombiningBuilder self() {
         return this;
     }
 
@@ -28,12 +28,12 @@ public final class CombinerBuilder extends AbstractMekanismRecipeBuilder<Combine
         return "combining";
     }
 
-    public CombinerBuilder mainItem(Object source) {
+    public CombiningBuilder mainItem(Object source) {
         this.mainItem = Objects.requireNonNull(source, "mainItem");
         return this;
     }
 
-    public CombinerBuilder extra(Object source) {
+    public CombiningBuilder extra(Object source) {
         this.extra = Objects.requireNonNull(source, "extra");
         return this;
     }
@@ -41,10 +41,10 @@ public final class CombinerBuilder extends AbstractMekanismRecipeBuilder<Combine
     @Override
     protected void validate() {
         if (mainItem == null) {
-            throw new IllegalStateException("Combiner requires a main item input");
+            throw new IllegalStateException("requires a main item input");
         }
         if (extra == null) {
-            throw new IllegalStateException("Combiner requires an extra input");
+            throw new IllegalStateException("requires an extra input");
         }
     }
 
