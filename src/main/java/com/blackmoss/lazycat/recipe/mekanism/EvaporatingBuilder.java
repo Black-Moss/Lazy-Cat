@@ -9,18 +9,18 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class FluidToFluidBuilder extends AbstractMekanismRecipeBuilder<FluidToFluidBuilder> {
+public final class EvaporatingBuilder extends AbstractMekanismRecipeBuilder<EvaporatingBuilder> {
     private Object input;
     private int inputAmount = 1;
     private Object output;
     private int outputAmount = 1;
 
-    public FluidToFluidBuilder(RecipeContext context) {
+    public EvaporatingBuilder(RecipeContext context) {
         super(context, null);
     }
 
     @Override
-    protected FluidToFluidBuilder self() {
+    protected EvaporatingBuilder self() {
         return this;
     }
 
@@ -34,21 +34,21 @@ public final class FluidToFluidBuilder extends AbstractMekanismRecipeBuilder<Flu
         return sourcePath(this.output, "output");
     }
 
-    public FluidToFluidBuilder input(Object source) {
+    public EvaporatingBuilder input(Object source) {
         return input(source, inputAmount);
     }
 
-    public FluidToFluidBuilder input(Object source, int amount) {
+    public EvaporatingBuilder input(Object source, int amount) {
         this.input = Objects.requireNonNull(source, "input");
         this.inputAmount = amount;
         return this;
     }
 
-    public FluidToFluidBuilder output(Object source) {
+    public EvaporatingBuilder output(Object source) {
         return output(source, outputAmount);
     }
 
-    public FluidToFluidBuilder output(Object source, int amount) {
+    public EvaporatingBuilder output(Object source, int amount) {
         this.output = Objects.requireNonNull(source, "output");
         this.outputAmount = amount;
         return this;

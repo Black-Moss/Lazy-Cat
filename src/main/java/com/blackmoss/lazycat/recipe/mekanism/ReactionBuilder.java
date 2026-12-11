@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class PressurizedReactionBuilder extends AbstractMekanismRecipeBuilder<PressurizedReactionBuilder> {
+public final class ReactionBuilder extends AbstractMekanismRecipeBuilder<ReactionBuilder> {
     private Object input;
     private Object fluidInput;
     private int fluidInputAmount = 1;
@@ -19,12 +19,12 @@ public final class PressurizedReactionBuilder extends AbstractMekanismRecipeBuil
     private Object outputChem;
     private int outputChemAmount = 1;
 
-    public PressurizedReactionBuilder(RecipeContext context, Object result) {
-        super(context, result);
+    public ReactionBuilder(RecipeContext context, Object result) {
+        super(context, Objects.requireNonNull(result, "result"));
     }
 
     @Override
-    protected PressurizedReactionBuilder self() {
+    protected ReactionBuilder self() {
         return this;
     }
 
@@ -33,41 +33,41 @@ public final class PressurizedReactionBuilder extends AbstractMekanismRecipeBuil
         return "reaction";
     }
 
-    public PressurizedReactionBuilder input(Object source) {
+    public ReactionBuilder input(Object source) {
         this.input = Objects.requireNonNull(source, "input");
         return this;
     }
 
-    public PressurizedReactionBuilder fluidInput(Object source) {
+    public ReactionBuilder fluidInput(Object source) {
         return fluidInput(source, fluidInputAmount);
     }
 
-    public PressurizedReactionBuilder fluidInput(Object source, int amount) {
+    public ReactionBuilder fluidInput(Object source, int amount) {
         this.fluidInput = Objects.requireNonNull(source, "fluidInput");
         this.fluidInputAmount = amount;
         return this;
     }
 
-    public PressurizedReactionBuilder chemicalInput(Object source) {
+    public ReactionBuilder chemicalInput(Object source) {
         return chemicalInput(source, chemicalInputAmount);
     }
 
-    public PressurizedReactionBuilder chemicalInput(Object source, int amount) {
+    public ReactionBuilder chemicalInput(Object source, int amount) {
         this.chemicalInput = Objects.requireNonNull(source, "chemicalInput");
         this.chemicalInputAmount = amount;
         return this;
     }
 
-    public PressurizedReactionBuilder duration(int duration) {
+    public ReactionBuilder duration(int duration) {
         this.duration = duration;
         return this;
     }
 
-    public PressurizedReactionBuilder outputChem(Object source) {
+    public ReactionBuilder outputChem(Object source) {
         return outputChem(source, outputChemAmount);
     }
 
-    public PressurizedReactionBuilder outputChem(Object source, int amount) {
+    public ReactionBuilder outputChem(Object source, int amount) {
         this.outputChem = Objects.requireNonNull(source, "outputChem");
         this.outputChemAmount = amount;
         return this;

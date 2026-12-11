@@ -17,7 +17,7 @@ public final class NucleosynthesizingBuilder extends AbstractMekanismRecipeBuild
     private boolean perTick;
 
     public NucleosynthesizingBuilder(RecipeContext context, Object result) {
-        super(context, result);
+        super(context, Objects.requireNonNull(result, "result"));
     }
 
     @Override

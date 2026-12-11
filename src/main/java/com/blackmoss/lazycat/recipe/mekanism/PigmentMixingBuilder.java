@@ -2,7 +2,6 @@ package com.blackmoss.lazycat.recipe.mekanism;
 
 import com.blackmoss.lazycat.api.recipe.RecipeContext;
 import com.blackmoss.lazycat.api.recipe.mekanism.AbstractMekanismRecipeBuilder;
-import com.blackmoss.lazycat.api.recipe.mekanism.ChemicalInfuserType;
 import mekanism.api.datagen.recipe.builder.ChemicalChemicalToChemicalRecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -10,48 +9,46 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class ChemicalInfuserBuilder extends AbstractMekanismRecipeBuilder<ChemicalInfuserBuilder> {
-    private final ChemicalInfuserType type;
+public final class PigmentMixingBuilder extends AbstractMekanismRecipeBuilder<PigmentMixingBuilder> {
     private Object left;
     private Object right;
     private Object output;
     private int outputAmount = 1;
 
-    public ChemicalInfuserBuilder(RecipeContext context, ChemicalInfuserType type) {
+    public PigmentMixingBuilder(RecipeContext context) {
         super(context, null);
-        this.type = Objects.requireNonNull(type, "type");
     }
 
     @Override
-    protected ChemicalInfuserBuilder self() {
+    protected PigmentMixingBuilder self() {
         return this;
-    }
-
-    @Override
-    protected String defaultFolder() {
-        return folderOf(type);
     }
 
     @Override
     protected String defaultIdPath() {
-        return sourcePath(this.output, "output");
+        return sourcePath(output, "output");
     }
 
-    public ChemicalInfuserBuilder left(Object source) {
+    @Override
+    protected String defaultFolder() {
+        return "pigment_mixing";
+    }
+
+    public PigmentMixingBuilder left(Object source) {
         this.left = Objects.requireNonNull(source, "left");
         return this;
     }
 
-    public ChemicalInfuserBuilder right(Object source) {
+    public PigmentMixingBuilder right(Object source) {
         this.right = Objects.requireNonNull(source, "right");
         return this;
     }
 
-    public ChemicalInfuserBuilder output(Object source) {
+    public PigmentMixingBuilder output(Object source) {
         return output(source, outputAmount);
     }
 
-    public ChemicalInfuserBuilder output(Object source, int amount) {
+    public PigmentMixingBuilder output(Object source, int amount) {
         this.output = Objects.requireNonNull(source, "output");
         this.outputAmount = amount;
         return this;
@@ -68,19 +65,13 @@ public final class ChemicalInfuserBuilder extends AbstractMekanismRecipeBuilder<
         if (output == null) {
             throw new IllegalStateException("requires a chemical output");
         }
-        if (type == null) {
-            throw new IllegalStateException("requires a type");
-        }
     }
 
     @Override
     protected void build(RecipeOutput output, ResourceLocation id) {
-        ChemicalChemicalToChemicalRecipeBuilder builder = switch (type) {
-            case CHEMICAL_INFUSING -> ChemicalChemicalToChemicalRecipeBuilder.chemicalInfusing(
-                    chemicalIngredient(left, 1), chemicalIngredient(right, 1), chemicalStack(this.output, outputAmount));
-            case PIGMENT_MIXING -> ChemicalChemicalToChemicalRecipeBuilder.pigmentMixing(
-                    chemicalIngredient(left, 1), chemicalIngredient(right, 1), chemicalStack(this.output, outputAmount));
-        };
-        builder.build(output, id);
+        ChemicalChemicalToChemicalRecipeBuilder.pigmentMixing(
+                        chemicalIngredient(left, 1), chemicalIngredient(right, 1),
+                        chemicalStack(this.output, outputAmount))
+                .build(output, id);
     }
 }

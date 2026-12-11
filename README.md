@@ -44,36 +44,30 @@
     - Cooking Pot
     - Cutting Board
 - Mekanism
-    - Chemical to Chemical:
-        - Activating
-        - Centrifuging
-    - Chemical Chemical to Chemical:
-        - Chemical Infusing
-        - Pigment Mixing
+    - Activating
+    - Centrifuging
+    - Chemical Infusing
+    - Pigment Mixing
     - Combining
     - Crystallizing
     - Dissolution
     - Evaporating
-    - ItemStack Chemical to ItemStack:
-        - Metallurgic Infusing
-        - Compressing
-        - Purifying
-        - Injecting
-        - Painting
-    - ItemStack to Chemical:
-        - Chemical Conversion
-        - Oxidizing
-        - Pigment Extracting
-    - ItemStack to ItemStack:
-        - Crushing
-        - Enriching
-        - Smelting
+    - Metallurgic Infusing
+    - Compressing
+    - Purifying
+    - Injecting
+    - Painting
+    - Chemical Conversion
+    - Oxidizing
+    - Pigment Extracting
+    - Crushing
+    - Enriching
+    - Smelting
     - Nucleosynthesizing
     - Energy Conversion
     - Reaction
-    - Rotary:
-        - Fluid to Chemical
-        - Chemical to Fluid
+    - Fluid to Chemical
+    - Chemical to Fluid
     - Separating
     - Sawing
     - Washing

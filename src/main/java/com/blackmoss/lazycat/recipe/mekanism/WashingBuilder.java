@@ -2,27 +2,28 @@ package com.blackmoss.lazycat.recipe.mekanism;
 
 import com.blackmoss.lazycat.api.recipe.RecipeContext;
 import com.blackmoss.lazycat.api.recipe.mekanism.AbstractMekanismRecipeBuilder;
-import mekanism.api.datagen.recipe.builder.ChemicalDissolutionRecipeBuilder;
+import mekanism.api.datagen.recipe.builder.FluidChemicalToChemicalRecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class ChemicalDissolutionBuilder extends AbstractMekanismRecipeBuilder<ChemicalDissolutionBuilder> {
-    private Object itemInput;
+public final class WashingBuilder
+        extends AbstractMekanismRecipeBuilder<WashingBuilder> {
+    private Object fluidInput;
+    private int fluidInputAmount = 1;
     private Object chemicalInput;
     private int chemicalInputAmount = 1;
     private Object output;
     private int outputAmount = 1;
-    private boolean perTick;
 
-    public ChemicalDissolutionBuilder(RecipeContext context) {
+    public WashingBuilder(RecipeContext context) {
         super(context, null);
     }
 
     @Override
-    protected ChemicalDissolutionBuilder self() {
+    protected WashingBuilder self() {
         return this;
     }
 
@@ -36,40 +37,40 @@ public final class ChemicalDissolutionBuilder extends AbstractMekanismRecipeBuil
         return sourcePath(this.output, "output");
     }
 
-    public ChemicalDissolutionBuilder itemInput(Object source) {
-        this.itemInput = Objects.requireNonNull(source, "itemInput");
+    public WashingBuilder fluidInput(Object source) {
+        return fluidInput(source, fluidInputAmount);
+    }
+
+    public WashingBuilder fluidInput(Object source, int amount) {
+        this.fluidInput = Objects.requireNonNull(source, "fluidInput");
+        this.fluidInputAmount = amount;
         return this;
     }
 
-    public ChemicalDissolutionBuilder chemicalInput(Object source) {
+    public WashingBuilder chemicalInput(Object source) {
         return chemicalInput(source, chemicalInputAmount);
     }
 
-    public ChemicalDissolutionBuilder chemicalInput(Object source, int amount) {
+    public WashingBuilder chemicalInput(Object source, int amount) {
         this.chemicalInput = Objects.requireNonNull(source, "chemicalInput");
         this.chemicalInputAmount = amount;
         return this;
     }
 
-    public ChemicalDissolutionBuilder output(Object source) {
+    public WashingBuilder output(Object source) {
         return output(source, outputAmount);
     }
 
-    public ChemicalDissolutionBuilder output(Object source, int amount) {
+    public WashingBuilder output(Object source, int amount) {
         this.output = Objects.requireNonNull(source, "output");
         this.outputAmount = amount;
         return this;
     }
 
-    public ChemicalDissolutionBuilder perTick(boolean value) {
-        this.perTick = value;
-        return this;
-    }
-
     @Override
     protected void validate() {
-        if (itemInput == null) {
-            throw new IllegalStateException("requires an item input");
+        if (fluidInput == null) {
+            throw new IllegalStateException("requires a fluid input");
         }
         if (chemicalInput == null) {
             throw new IllegalStateException("requires a chemical input");
@@ -77,15 +78,23 @@ public final class ChemicalDissolutionBuilder extends AbstractMekanismRecipeBuil
         if (output == null) {
             throw new IllegalStateException("requires a chemical output");
         }
+        if (fluidInputAmount < 1) {
+            throw new IllegalArgumentException("fluid input amount must be positive");
+        }
+        if (chemicalInputAmount < 1) {
+            throw new IllegalArgumentException("chemical input amount must be positive");
+        }
+        if (outputAmount < 1) {
+            throw new IllegalArgumentException("chemical output amount must be positive");
+        }
     }
 
     @Override
     protected void build(RecipeOutput output, ResourceLocation id) {
-        ChemicalDissolutionRecipeBuilder.dissolution(
-                        itemIngredient(itemInput),
+        FluidChemicalToChemicalRecipeBuilder.washing(
+                        fluidIngredient(fluidInput, fluidInputAmount),
                         chemicalIngredient(chemicalInput, chemicalInputAmount),
-                        chemicalStack(this.output, outputAmount),
-                        perTick)
+                        chemicalStack(this.output, outputAmount))
                 .build(output, id);
     }
 }

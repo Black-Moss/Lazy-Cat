@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public final class ElectrolysisBuilder extends AbstractMekanismRecipeBuilder<ElectrolysisBuilder> {
+public final class SeparatingBuilder extends AbstractMekanismRecipeBuilder<SeparatingBuilder> {
     private Object fluidInput;
     private int fluidInputAmount = 1;
     private Object leftOutput;
@@ -17,12 +17,12 @@ public final class ElectrolysisBuilder extends AbstractMekanismRecipeBuilder<Ele
     private Object rightOutput;
     private int rightAmount = 1;
 
-    public ElectrolysisBuilder(RecipeContext context) {
+    public SeparatingBuilder(RecipeContext context) {
         super(context, null);
     }
 
     @Override
-    protected ElectrolysisBuilder self() {
+    protected SeparatingBuilder self() {
         return this;
     }
 
@@ -36,31 +36,31 @@ public final class ElectrolysisBuilder extends AbstractMekanismRecipeBuilder<Ele
         return sourcePath(fluidInput, "fluidInput");
     }
 
-    public ElectrolysisBuilder fluidInput(Object source) {
+    public SeparatingBuilder fluidInput(Object source) {
         return fluidInput(source, fluidInputAmount);
     }
 
-    public ElectrolysisBuilder fluidInput(Object source, int amount) {
+    public SeparatingBuilder fluidInput(Object source, int amount) {
         this.fluidInput = Objects.requireNonNull(source, "fluidInput");
         this.fluidInputAmount = amount;
         return this;
     }
 
-    public ElectrolysisBuilder leftOutput(Object source) {
+    public SeparatingBuilder leftOutput(Object source) {
         return leftOutput(source, leftAmount);
     }
 
-    public ElectrolysisBuilder leftOutput(Object source, int amount) {
+    public SeparatingBuilder leftOutput(Object source, int amount) {
         this.leftOutput = Objects.requireNonNull(source, "leftOutput");
         this.leftAmount = amount;
         return this;
     }
 
-    public ElectrolysisBuilder rightOutput(Object source) {
+    public SeparatingBuilder rightOutput(Object source) {
         return rightOutput(source, rightAmount);
     }
 
-    public ElectrolysisBuilder rightOutput(Object source, int amount) {
+    public SeparatingBuilder rightOutput(Object source, int amount) {
         this.rightOutput = Objects.requireNonNull(source, "rightOutput");
         this.rightAmount = amount;
         return this;
