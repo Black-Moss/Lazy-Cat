@@ -7,11 +7,12 @@ import com.blackmoss.lazycat.api.recipe.minecraft.CookingType;
 import com.blackmoss.lazycat.recipe.minecraft.*;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -53,13 +54,16 @@ public abstract class LazyCatRecipeProvider extends FabricRecipeProvider {
     @Override
     protected final @NonNull RecipeProvider createRecipeProvider(
             HolderLookup.@NonNull Provider registries,
-            @NonNull RecipeOutput output) {
+            @NonNull BootstrapContext<Recipe<?>> recipeContext,
+            @NonNull BootstrapContext<Advancement> advancementContext) {
         Objects.requireNonNull(registries, "registries");
-        Objects.requireNonNull(output, "output");
-        this.context = RecipeContext.of(registries, output, this.modid);
-        return new RecipeProvider(registries, output) {
+        Objects.requireNonNull(recipeContext, "recipeContext");
+        Objects.requireNonNull(advancementContext, "advancementContext");
+        return new RecipeProvider(recipeContext, advancementContext) {
             @Override
             public void buildRecipes() {
+                LazyCatRecipeProvider.this.context = RecipeContext.of(
+                        registries, this.output, LazyCatRecipeProvider.this.modid);
                 addRecipes();
             }
         };

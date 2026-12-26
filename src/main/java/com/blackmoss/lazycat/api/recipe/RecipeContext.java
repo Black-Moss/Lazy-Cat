@@ -6,13 +6,15 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.impl.datagen.FabricDataGenHelper;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ImpossibleTrigger;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.ImpossibleTrigger;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.Identifier;
@@ -23,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.stream.Stream;
 
 public final class RecipeContext {
     private final HolderLookup.Provider registries;
@@ -128,8 +131,16 @@ public final class RecipeContext {
         }
 
         @Override
-        public void includeRootAdvancement() {
-            delegate.includeRootAdvancement();
+        public <S> @NonNull HolderGetter<S> lookup(
+                @NonNull ResourceKey<? extends Registry<? extends S>> registryKey) {
+            return delegate.lookup(registryKey);
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public <S> @NonNull Stream<Holder.Reference<S>> listContextElements(
+                @NonNull ResourceKey<? extends Registry<? extends S>> registryKey) {
+            return delegate.listContextElements(registryKey);
         }
 
         @Override

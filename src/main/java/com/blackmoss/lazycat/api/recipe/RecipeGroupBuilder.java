@@ -1,7 +1,7 @@
 package com.blackmoss.lazycat.api.recipe;
 
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.data.recipes.RecipeCategory;
 
 import java.util.ArrayList;
