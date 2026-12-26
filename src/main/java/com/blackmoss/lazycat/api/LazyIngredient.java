@@ -4,8 +4,10 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -120,8 +122,10 @@ public final class LazyIngredient {
             case TagKey<?> tag -> tag.cast(Registries.ITEM)
                     .map(LazyIngredient::of)
                     .orElseThrow(() -> new IllegalArgumentException("Not an item tag: " + tag));
+            case BlockItemTagId tagId -> of(tagId.item());
             case Holder<?> holder -> of(castItemHolder(holder));
             case ResourceKey<?> key -> ofKey(castItemKey(key));
+            case BlockItemId id -> ofKey(id.item());
             case Identifier identifier -> fromId(identifier.toString());
             case String text -> fromId(text);
             case ItemLike item -> of(item);
