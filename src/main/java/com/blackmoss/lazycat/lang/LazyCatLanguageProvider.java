@@ -36,13 +36,13 @@ public abstract class LazyCatLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public final void generateTranslations(
-            HolderLookup.@NonNull Provider registryLookup,
+            HolderLookup.@NonNull Provider registries,
             @NonNull TranslationBuilder translationBuilder) {
         this.translations = Objects.requireNonNull(translationBuilder, "translationBuilder");
-        addTranslations(Objects.requireNonNull(registryLookup, "registryLookup"));
+        addTranslations(Objects.requireNonNull(registries, "registries"));
     }
 
-    protected abstract void addTranslations(HolderLookup.Provider registryLookup);
+    protected abstract void addTranslations(HolderLookup.Provider registries);
 
     protected final void add(String key, String value) {
         Objects.requireNonNull(this.translations, "translations").add(
