@@ -23,10 +23,10 @@ public abstract class LazyCatLanguageProvider extends FabricLanguageProvider {
             FabricPackOutput output,
             String modid,
             String locale,
-            CompletableFuture<HolderLookup.Provider> registryLookup) {
+            CompletableFuture<HolderLookup.Provider> registries) {
         super(output,
                 Objects.requireNonNull(locale, "locale"),
-                Objects.requireNonNull(registryLookup, "registryLookup"));
+                Objects.requireNonNull(registries, "registries"));
         this.modid = Objects.requireNonNull(modid, "modid");
         if (modid.isBlank()) {
             throw new IllegalArgumentException("modid must not be blank");
@@ -36,10 +36,10 @@ public abstract class LazyCatLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public final void generateTranslations(
-            HolderLookup.@NonNull Provider registryLookup,
+            HolderLookup.@NonNull Provider registries,
             @NonNull TranslationBuilder translationBuilder) {
         this.translations = Objects.requireNonNull(translationBuilder, "translationBuilder");
-        addTranslations(Objects.requireNonNull(registryLookup, "registryLookup"));
+        addTranslations(Objects.requireNonNull(registries, "registries"));
     }
 
     protected abstract void addTranslations(HolderLookup.Provider registryLookup);

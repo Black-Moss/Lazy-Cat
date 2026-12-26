@@ -12,6 +12,7 @@ import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -37,6 +38,13 @@ public abstract class LazyCatRecipeProvider extends FabricRecipeProvider {
         }
     }
 
+    @Override
+    protected @NonNull Identifier getRecipeIdentifier(@NonNull Identifier identifier) {
+        Objects.requireNonNull(identifier, "identifier");
+        Objects.requireNonNull(modid, "modid");
+        return Identifier.fromNamespaceAndPath(this.modid, identifier.getPath());
+    }
+
     protected final void contribute(RecipeContributor... contributors) {
         Objects.requireNonNull(contributors, "contributors");
         for (RecipeContributor contributor : contributors) {
@@ -47,7 +55,7 @@ public abstract class LazyCatRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public @NonNull String getName() {
-        return "Recipes by Lazy Cat (%s)".formatted(this.modid);
+        return "%s Recipes by Lazy Cat".formatted(this.modid);
     }
 
     @Override
