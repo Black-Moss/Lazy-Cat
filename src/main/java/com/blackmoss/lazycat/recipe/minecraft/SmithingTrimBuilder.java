@@ -98,7 +98,7 @@ public final class SmithingTrimBuilder extends AbstractRecipeBuilder<SmithingTri
         return switch (source) {
             case Holder<?> holder -> castHolder(holder);
             case ResourceKey<?> key -> context().registries()
-                    .lookupOrThrow(Registries.TRIM_PATTERN)
+                    .lookup(Registries.TRIM_PATTERN)
                     .getOrThrow(castKey(key));
             default -> throw new IllegalArgumentException(
                     "Unsupported trim pattern: " + source.getClass().getName());

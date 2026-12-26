@@ -1,27 +1,27 @@
 package com.blackmoss.lazycat.api.recipe;
 
 import com.blackmoss.lazycat.api.LazyIngredient;
-import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ImpossibleTrigger;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.ImpossibleTrigger;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.Item;
 
 import java.util.Objects;
 
 public final class RecipeContext {
-    private final HolderLookup.Provider registries;
+    private final BootstrapContextAccess registries;
     private final HolderGetter<Item> items;
     private final RecipeOutput output;
     private final String modid;
 
     private RecipeContext(
-            HolderLookup.Provider registries,
+            BootstrapContextAccess registries,
             HolderGetter<Item> items,
             RecipeOutput output,
             String modid) {
@@ -32,7 +32,7 @@ public final class RecipeContext {
     }
 
     public static RecipeContext of(
-            HolderLookup.Provider registries,
+            BootstrapContextAccess registries,
             RecipeOutput output,
             String modid) {
         Objects.requireNonNull(registries, "registries");
@@ -43,12 +43,12 @@ public final class RecipeContext {
         }
         return new RecipeContext(
                 registries,
-                registries.lookupOrThrow(Registries.ITEM),
+                registries.lookup(Registries.ITEM),
                 output,
                 modid);
     }
 
-    public HolderLookup.Provider registries() {
+    public BootstrapContextAccess registries() {
         return this.registries;
     }
 

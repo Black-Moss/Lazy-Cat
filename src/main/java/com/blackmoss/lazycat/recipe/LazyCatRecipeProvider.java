@@ -5,11 +5,11 @@ import com.blackmoss.lazycat.api.recipe.RecipeContributor;
 import com.blackmoss.lazycat.api.recipe.RecipeGroupBuilder;
 import com.blackmoss.lazycat.api.recipe.minecraft.CookingType;
 import com.blackmoss.lazycat.recipe.minecraft.*;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -22,11 +22,11 @@ public abstract class LazyCatRecipeProvider extends RecipeProvider {
     protected final RecipeContext context;
 
     protected LazyCatRecipeProvider(
-            HolderLookup.Provider registries,
-            RecipeOutput output,
+            BootstrapContext<Recipe<?>> recipeOutput,
+            BootstrapContext<Advancement> advancementOutput,
             String modid) {
-        super(registries, output);
-        this.context = RecipeContext.of(registries, output, modid);
+        super(recipeOutput, advancementOutput, modid);
+        this.context = RecipeContext.of(recipeOutput, this.output, modid);
     }
 
     protected final void contribute(RecipeContributor... contributors) {

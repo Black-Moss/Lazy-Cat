@@ -93,13 +93,11 @@
 
 - NeoForge
     - Acceptable Villager Distances (26.1.2+)
-    - Compostables
-    - Furnace Fuels
+    - Block Transform Appenders
     - Monster Room Mobs
     - Oxidizables
     - Parrot Imitations
     - Raid Hero Gifts
-    - Strippables
     - Vibration Frequencies
     - Villager Types
     - Waxables

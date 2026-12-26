@@ -3,7 +3,7 @@ package com.blackmoss.lazycat.recipe.minecraft;
 import com.blackmoss.lazycat.api.LazyIngredient;
 import com.blackmoss.lazycat.api.recipe.AbstractRecipeBuilder;
 import com.blackmoss.lazycat.api.recipe.RecipeContext;
-import net.minecraft.advancements.criterion.MinMaxBounds;
+import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.TransmuteRecipeBuilder;
 import net.minecraft.resources.ResourceKey;

@@ -1,6 +1,6 @@
 package com.blackmoss.lazycat.api.recipe;
 
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.neoforged.neoforge.common.conditions.ICondition;
 

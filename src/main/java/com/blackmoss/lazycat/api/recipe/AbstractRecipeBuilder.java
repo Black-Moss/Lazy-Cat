@@ -2,7 +2,7 @@ package com.blackmoss.lazycat.api.recipe;
 
 import com.blackmoss.lazycat.api.LazyIngredient;
 import com.blackmoss.lazycat.api.condition.ConditionalBuilder;
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
