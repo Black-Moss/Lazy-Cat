@@ -2,6 +2,7 @@ package com.blackmoss.lazycat.api.recipe;
 
 import com.blackmoss.lazycat.api.LazyIngredient;
 import com.blackmoss.lazycat.api.condition.ConditionalBuilder;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.*;
 import java.util.function.BiConsumer;
@@ -21,7 +21,7 @@ import java.util.function.BiConsumer;
 public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> implements ConditionalBuilder<B> {
     private final RecipeContext context;
     private final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
-    private final List<ICondition> conditions = new ArrayList<>();
+    private final List<ResourceCondition> conditions = new ArrayList<>();
     private final LazyIngredient result;
 
     private RecipeCategory category = RecipeCategory.MISC;
@@ -182,7 +182,7 @@ public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> 
     }
 
     @Override
-    public List<ICondition> conditionList() {
+    public List<ResourceCondition> conditionList() {
         return this.conditions;
     }
 
@@ -238,7 +238,7 @@ public abstract class AbstractRecipeBuilder<B extends AbstractRecipeBuilder<B>> 
         RecipeOutput target = context.output();
         if (hasConditions()) {
             target = Objects.requireNonNull(
-                    target.withConditions(conditionsArray()),
+                    context.conditional(target, conditionsArray()),
                     "conditional recipe output");
         }
         build(target, key);

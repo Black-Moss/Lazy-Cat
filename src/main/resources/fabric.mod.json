@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "lazycat",
+	"version": "${version}",
+	"name": "Lazy Cat",
+	"description": "A lib mod specifically for Datagen",
+	"authors": [
+		"Black_Moss"
+	],
+	"contact": {
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/lazy-cat",
+		"sources": "https://github.com/Black-Moss/Lazy-Cat",
+		"issues": "https://github.com/Black-Moss/Lazy-Cat/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/lazycat/icon.png",
+	"environment": "*",
+	"accessWidener": "lazycat.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

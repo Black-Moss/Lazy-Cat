@@ -5,6 +5,8 @@ import com.blackmoss.lazycat.api.recipe.RecipeContributor;
 import com.blackmoss.lazycat.api.recipe.RecipeGroupBuilder;
 import com.blackmoss.lazycat.api.recipe.minecraft.CookingType;
 import com.blackmoss.lazycat.recipe.minecraft.*;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -13,20 +15,26 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
-public abstract class LazyCatRecipeProvider extends RecipeProvider {
-    protected final RecipeContext context;
+public abstract class LazyCatRecipeProvider extends FabricRecipeProvider {
+    private final String modid;
+    protected RecipeContext context;
 
     protected LazyCatRecipeProvider(
-            HolderLookup.Provider registries,
-            RecipeOutput output,
+            FabricPackOutput output,
+            CompletableFuture<HolderLookup.Provider> registriesFuture,
             String modid) {
-        super(registries, output);
-        this.context = RecipeContext.of(registries, output, modid);
+        super(output, Objects.requireNonNull(registriesFuture, "registriesFuture"));
+        this.modid = Objects.requireNonNull(modid, "modid");
+        if (modid.isBlank()) {
+            throw new IllegalArgumentException("modid must not be blank");
+        }
     }
 
     protected final void contribute(RecipeContributor... contributors) {
@@ -38,8 +46,23 @@ public abstract class LazyCatRecipeProvider extends RecipeProvider {
     }
 
     @Override
-    protected final void buildRecipes() {
-        addRecipes();
+    public @NonNull String getName() {
+        return "Recipes by Lazy Cat (%s)".formatted(this.modid);
+    }
+
+    @Override
+    protected final @NonNull RecipeProvider createRecipeProvider(
+            HolderLookup.@NonNull Provider registries,
+            @NonNull RecipeOutput output) {
+        Objects.requireNonNull(registries, "registries");
+        Objects.requireNonNull(output, "output");
+        this.context = RecipeContext.of(registries, output, this.modid);
+        return new RecipeProvider(registries, output) {
+            @Override
+            public void buildRecipes() {
+                addRecipes();
+            }
+        };
     }
 
     protected abstract void addRecipes();

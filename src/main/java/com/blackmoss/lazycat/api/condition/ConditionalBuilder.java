@@ -5,9 +5,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.Collection;
 import java.util.List;
@@ -15,29 +16,29 @@ import java.util.Objects;
 
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 public interface ConditionalBuilder<T> {
-    List<ICondition> conditionList();
+    List<ResourceCondition> conditionList();
 
-    default T when(ICondition... conditions) {
+    default T when(ResourceCondition... conditions) {
         Objects.requireNonNull(conditions, "conditions");
-        for (ICondition condition : conditions) {
+        for (ResourceCondition condition : conditions) {
             conditionList().add(Objects.requireNonNull(condition, "conditions contains null"));
         }
         return typedThis();
     }
 
-    default T when(Collection<? extends ICondition> conditions) {
+    default T when(Collection<? extends ResourceCondition> conditions) {
         Objects.requireNonNull(conditions, "conditions");
-        for (ICondition condition : conditions) {
+        for (ResourceCondition condition : conditions) {
             when(condition);
         }
         return typedThis();
     }
 
-    default T whenNot(ICondition condition) {
+    default T whenNot(ResourceCondition condition) {
         return when(Conditionals.not(Objects.requireNonNull(condition, "condition")));
     }
 
-    default T ifAny(ICondition... conditions) {
+    default T ifAny(ResourceCondition... conditions) {
         Objects.requireNonNull(conditions, "conditions");
         return when(Conditionals.or(conditions));
     }
@@ -81,19 +82,19 @@ public interface ConditionalBuilder<T> {
     }
 
     default T ifTagNotEmpty(TagKey<Item> tag) {
-        return when(Conditionals.not(Conditionals.tagEmpty(Objects.requireNonNull(tag, "tag"))));
+        return when(Conditionals.tagPopulated(Objects.requireNonNull(tag, "tag")));
     }
 
     default boolean hasConditions() {
         return !conditionList().isEmpty();
     }
 
-    default List<ICondition> conditions() {
+    default List<ResourceCondition> conditions() {
         return List.copyOf(conditionList());
     }
 
-    default ICondition[] conditionsArray() {
-        return conditionList().toArray(ICondition[]::new);
+    default ResourceCondition[] conditionsArray() {
+        return conditionList().toArray(ResourceCondition[]::new);
     }
 
     default void writeConditions(JsonObject json) {
@@ -104,7 +105,9 @@ public interface ConditionalBuilder<T> {
         Objects.requireNonNull(ops, "ops");
         Objects.requireNonNull(json, "json");
         if (hasConditions()) {
-            ICondition.writeConditions(ops, json, conditionList());
+            json.add(
+                    ResourceConditions.CONDITIONS_KEY,
+                    ResourceCondition.LIST_CODEC.encodeStart(ops, conditionList()).getOrThrow());
         }
     }
 

@@ -1,8 +1,8 @@
 package com.blackmoss.lazycat.api.recipe;
 
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,7 +76,7 @@ public final class RecipeGroupBuilder {
         return this;
     }
 
-    public RecipeGroupBuilder when(ICondition... conditions) {
+    public RecipeGroupBuilder when(ResourceCondition... conditions) {
         for (AbstractRecipeBuilder<?> builder : builders) {
             builder.when(conditions);
         }

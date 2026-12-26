@@ -3,16 +3,16 @@ package com.blackmoss.lazycat.model;
 import com.blackmoss.lazycat.api.LazyIdentifier;
 import com.blackmoss.lazycat.api.model.ItemModelBuilder;
 import com.blackmoss.lazycat.api.model.ModelContext;
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.BlockItem;
@@ -24,18 +24,18 @@ import org.jspecify.annotations.NonNull;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public abstract class LazyCatModelProvider extends ModelProvider {
+public abstract class LazyCatModelProvider extends FabricModelProvider {
     protected final String modid;
     protected ModelContext context;
     protected BlockModelGenerators blockModels;
     protected ItemModelGenerators itemModels;
 
-    public LazyCatModelProvider(PackOutput output, String modid) {
-        super(output, Objects.requireNonNull(modid, "modid"));
+    protected LazyCatModelProvider(FabricPackOutput output, String modid) {
+        super(Objects.requireNonNull(output, "output"));
+        this.modid = Objects.requireNonNull(modid, "modid");
         if (modid.isBlank()) {
             throw new IllegalArgumentException("modid must not be blank");
         }
-        this.modid = modid;
     }
 
     private static Identifier defaultModel(ItemLike item) {
@@ -49,15 +49,16 @@ public abstract class LazyCatModelProvider extends ModelProvider {
     }
 
     @Override
-    public @NonNull String getName() {
-        return modid + " Model by Lazy Cat";
+    public final void generateBlockStateModels(@NonNull BlockModelGenerators blockModels) {
+        this.blockModels = Objects.requireNonNull(blockModels, "blockModels");
     }
 
     @Override
-    protected final void registerModels(@NonNull BlockModelGenerators blockModels, @NonNull ItemModelGenerators itemModels) {
-        this.blockModels = blockModels;
-        this.itemModels = itemModels;
-        this.context = new ModelContext(itemModels, blockModels);
+    public final void generateItemModels(@NonNull ItemModelGenerators itemModels) {
+        this.itemModels = Objects.requireNonNull(itemModels, "itemModels");
+        this.context = new ModelContext(
+                this.itemModels,
+                Objects.requireNonNull(this.blockModels, "blockModels"));
         addModels();
     }
 

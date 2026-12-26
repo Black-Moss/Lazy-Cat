@@ -72,7 +72,7 @@ public final class ShapedBuilder extends AbstractRecipeBuilder<ShapedBuilder> {
 
     @Override
     protected void build(RecipeOutput output, ResourceKey<Recipe<?>> key) {
-        ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(context().items(), category(), result());
+        ShapedRecipeBuilder builder = new ShapedRecipeBuilder(context().items(), category(), result());
         for (Map.Entry<Character, LazyIngredient> entry : definitions.entrySet()) {
             builder.define(entry.getKey(), entry.getValue().resolve(context().items()));
         }

@@ -10,9 +10,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.crafting.CookingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.*;
 
 import java.util.EnumSet;
 import java.util.Objects;
@@ -122,16 +120,14 @@ public final class CookingBuilder extends AbstractRecipeBuilder<CookingBuilder> 
         int duration = time != null ? time : type.defaultTime();
         CookingBookCategory book = bookCategory != null ? bookCategory : toBookCategory(category());
 
-        SimpleCookingRecipeBuilder builder = switch (type) {
-            case SMELTING -> SimpleCookingRecipeBuilder.smelting(
-                    ingredient, category(), book, result(), experience, duration);
-            case BLASTING -> SimpleCookingRecipeBuilder.blasting(
-                    ingredient, category(), book, result(), experience, duration);
-            case SMOKING -> SimpleCookingRecipeBuilder.smoking(
-                    ingredient, category(), result(), experience, duration);
-            case CAMPFIRE -> SimpleCookingRecipeBuilder.campfireCooking(
-                    ingredient, category(), result(), experience, duration);
+        AbstractCookingRecipe.Factory<?> factory = switch (type) {
+            case SMELTING -> SmeltingRecipe::new;
+            case BLASTING -> BlastingRecipe::new;
+            case SMOKING -> SmokingRecipe::new;
+            case CAMPFIRE -> CampfireCookingRecipe::new;
         };
+        SimpleCookingRecipeBuilder builder = new SimpleCookingRecipeBuilder(
+                category(), book, result(), ingredient, experience, duration, factory);
 
         builder.group(group());
         applyCriteria(builder::unlockedBy);

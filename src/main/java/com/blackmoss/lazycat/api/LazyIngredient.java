@@ -76,15 +76,15 @@ public final class LazyIngredient {
         Objects.requireNonNull(tag, "tag");
         return new LazyIngredient(
                 getter -> Ingredient.of(getter.getOrThrow(tag)),
-                getter -> new ItemStackTemplate(getter.getOrThrow(tag).get(0)),
+                getter -> new ItemStackTemplate(getter.getOrThrow(tag).get(0).value()),
                 tag.location().getPath(),
                 "#" + tag.location(),
                 tag);
     }
 
+    @SuppressWarnings("deprecation")
     public static LazyIngredient of(Ingredient ingredient) {
         Objects.requireNonNull(ingredient, "ingredient");
-        //noinspection deprecation
         String label = ingredient.items()
                 .findFirst()
                 .map(holder -> LazyIdentifier.getItemPath(holder.value()))
@@ -106,7 +106,7 @@ public final class LazyIngredient {
         Item item = holder.value();
         return new LazyIngredient(
                 _ -> Ingredient.of(item),
-                _ -> new ItemStackTemplate(holder),
+                _ -> new ItemStackTemplate(item),
                 LazyIdentifier.getItemPath(item),
                 LazyIdentifier.getItemId(item));
     }
@@ -149,7 +149,7 @@ public final class LazyIngredient {
     private static LazyIngredient ofKey(ResourceKey<Item> key) {
         return new LazyIngredient(
                 getter -> Ingredient.of(getter.getOrThrow(key).value()),
-                getter -> new ItemStackTemplate(getter.getOrThrow(key)),
+                getter -> new ItemStackTemplate(getter.getOrThrow(key).value()),
                 key.identifier().getPath(),
                 key.identifier().toString());
     }
@@ -170,13 +170,13 @@ public final class LazyIngredient {
         return StreamSupport.stream(elements.spliterator(), false).toArray();
     }
 
+    @SuppressWarnings("deprecation")
     private static LazyIngredient fromArray(Object[] values) {
         if (values.length == 0) {
             throw new IllegalArgumentException("ingredient sources must not be empty");
         }
         Object[] copy = Arrays.copyOf(values, values.length);
         String label = from(copy[0]).label();
-        //noinspection deprecation
         return new LazyIngredient(
                 getter -> Ingredient.of(Arrays.stream(copy)
                         .flatMap(value -> from(value).resolve(getter).items())

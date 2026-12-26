@@ -1,48 +1,53 @@
 package com.blackmoss.lazycat.api.condition;
 
 import com.blackmoss.lazycat.api.LazyIdentifier;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.conditions.NeoForgeConditions;
 
 import java.util.Objects;
 
 final class Conditionals {
-    static ICondition modLoaded(String modid) {
+    static ResourceCondition modLoaded(String modid) {
         Objects.requireNonNull(modid, "modid");
         if (modid.isBlank()) {
             throw new IllegalArgumentException("modid must not be blank");
         }
-        return NeoForgeConditions.modLoaded(modid);
+        return ResourceConditions.allModsLoaded(modid);
     }
 
-    static ICondition not(ICondition condition) {
-        return NeoForgeConditions.not(Objects.requireNonNull(condition, "condition"));
+    static ResourceCondition not(ResourceCondition condition) {
+        return ResourceConditions.not(Objects.requireNonNull(condition, "condition"));
     }
 
-    static ICondition or(ICondition... conditions) {
+    static ResourceCondition or(ResourceCondition... conditions) {
         Objects.requireNonNull(conditions, "conditions");
         if (conditions.length == 0) {
             throw new IllegalArgumentException("At least one condition is required");
         }
-        for (ICondition condition : conditions) {
+        for (ResourceCondition condition : conditions) {
             Objects.requireNonNull(condition, "conditions contains null");
         }
-        return NeoForgeConditions.or(conditions);
+        return ResourceConditions.or(conditions);
     }
 
-    static ICondition itemExists(Identifier id) {
+    static ResourceCondition itemExists(Identifier id) {
         Objects.requireNonNull(id, "item");
-        return NeoForgeConditions.itemRegistered(id.getNamespace(), id.getPath());
+        return ResourceConditions.registryContains(Registries.ITEM, id);
     }
 
-    static ICondition tagEmpty(TagKey<Item> tag) {
-        return NeoForgeConditions.tagEmpty(Objects.requireNonNull(tag, "tag"));
+    static ResourceCondition tagEmpty(TagKey<Item> tag) {
+        return ResourceConditions.not(tagPopulated(Objects.requireNonNull(tag, "tag")));
+    }
+
+    static ResourceCondition tagPopulated(TagKey<Item> tag) {
+        return ResourceConditions.tagsPopulated(tag);
     }
 
     static Identifier itemId(Object source) {

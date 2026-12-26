@@ -1,28 +1,9 @@
 package com.blackmoss.lazycat;
 
-import com.mojang.logging.LogUtils;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-@EventBusSubscriber(modid = LazyCat.MODID)
-@Mod(LazyCat.MODID)
-@SuppressWarnings("unused")
-public class LazyCat {
+public final class LazyCat {
     public static final String MODID = "lazycat";
-    public static final Logger LOGGER = LogUtils.getLogger();
-
-    public LazyCat(IEventBus modEventBus, ModContainer modContainer) {
-    }
-
-//    @SubscribeEvent
-//    public static void onGatherData(GatherDataEvent.Client event) {
-//        RegistrySetBuilder registries = new RegistrySetBuilder()
-//                .add(IAspect.REGISTRY_KEY, AspectBootstrap::bootstrap);
-//        event.createDatapackRegistryObjects(registries);
-//
-//        event.createProvider(ExampleRecipeProvider.Runner::new);
-//    }
+    public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
 }

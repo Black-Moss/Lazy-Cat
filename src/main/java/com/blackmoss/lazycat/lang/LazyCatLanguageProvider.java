@@ -1,30 +1,53 @@
 package com.blackmoss.lazycat.lang;
 
-import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.common.data.LanguageProvider;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 
 @SuppressWarnings("unused")
-public abstract class LazyCatLanguageProvider extends LanguageProvider {
+public abstract class LazyCatLanguageProvider extends FabricLanguageProvider {
     private final String modid;
     private final String locale;
+    private TranslationBuilder translations;
 
-    public LazyCatLanguageProvider(PackOutput output, String modid, String locale) {
-        super(output, Objects.requireNonNull(modid, "modid"), Objects.requireNonNull(locale, "locale"));
+    protected LazyCatLanguageProvider(
+            FabricPackOutput output,
+            String modid,
+            String locale,
+            CompletableFuture<HolderLookup.Provider> registryLookup) {
+        super(output,
+                Objects.requireNonNull(locale, "locale"),
+                Objects.requireNonNull(registryLookup, "registryLookup"));
+        this.modid = Objects.requireNonNull(modid, "modid");
         if (modid.isBlank()) {
             throw new IllegalArgumentException("modid must not be blank");
         }
-        this.modid = modid;
         this.locale = locale;
+    }
+
+    @Override
+    public final void generateTranslations(
+            HolderLookup.@NonNull Provider registryLookup,
+            @NonNull TranslationBuilder translationBuilder) {
+        this.translations = Objects.requireNonNull(translationBuilder, "translationBuilder");
+        addTranslations(Objects.requireNonNull(registryLookup, "registryLookup"));
+    }
+
+    protected abstract void addTranslations(HolderLookup.Provider registryLookup);
+
+    protected final void add(String key, String value) {
+        Objects.requireNonNull(this.translations, "translations").add(
+                Objects.requireNonNull(key, "key"),
+                Objects.requireNonNull(value, "value"));
     }
 
     @Override
@@ -44,46 +67,6 @@ public abstract class LazyCatLanguageProvider extends LanguageProvider {
     protected void addTooltip(String tooltip, String translations) {
         Objects.requireNonNull(tooltip, "tooltip");
         add("tooltip.%s.%s".formatted(modid, tooltip), Objects.requireNonNull(translations, "translations"));
-    }
-
-    protected void addResearch(String researchId, String title, String... stage) {
-        Objects.requireNonNull(researchId, "researchId");
-        Objects.requireNonNull(stage, "stage");
-        if (title != null) {
-            add("research.%s.%s.title".formatted(modid, researchId), title);
-        }
-        for (int i = 0; i < stage.length; i++) {
-            add("research.%s.%s.stage_%d".formatted(modid, researchId, i),
-                    Objects.requireNonNull(stage[i], "stage contains null"));
-        }
-    }
-
-    protected void addResearchCategory(String researchId, String translations) {
-        Objects.requireNonNull(researchId, "researchId");
-        add("research_category.%s.%s".formatted(modid, researchId),
-                Objects.requireNonNull(translations, "translations"));
-    }
-
-    protected void addResearchCategory(ResourceKey<IResearchCategory> category, String translations) {
-        Objects.requireNonNull(category, "category");
-        Objects.requireNonNull(translations, "translations");
-        Identifier id = category.identifier();
-        add("research_category.%s.%s".formatted(id.getNamespace(), id.getPath()), translations);
-    }
-
-    protected void addResearchMeme(String researchId, String translations) {
-        Objects.requireNonNull(researchId, "researchId");
-        add("research.%s.%s.meme".formatted(modid, researchId),
-                Objects.requireNonNull(translations, "translations"));
-    }
-
-    protected void addResearchAddenda(String researchId, String... stage) {
-        Objects.requireNonNull(researchId, "researchId");
-        Objects.requireNonNull(stage, "stage");
-        for (int i = 0; i < stage.length; i++) {
-            add("research.%s.%s.addendum_%d".formatted(modid, researchId, i),
-                    Objects.requireNonNull(stage[i], "stage contains null"));
-        }
     }
 
     protected void addConfiguration(String configID, String translations) {
@@ -107,26 +90,6 @@ public abstract class LazyCatLanguageProvider extends LanguageProvider {
     protected void addEnchantment(String enchantmentId, String translations) {
         Objects.requireNonNull(enchantmentId, "enchantmentId");
         add("enchantment.%s.%s".formatted(modid, enchantmentId),
-                Objects.requireNonNull(translations, "translations"));
-    }
-
-    protected void addAspect(ResourceKey<IAspect> aspect, String name, String desc, String help) {
-        Objects.requireNonNull(aspect, "aspect");
-        var id = aspect.identifier().getPath();
-        add("aspect.%s.%s".formatted(modid, id), Objects.requireNonNull(name, "name"));
-        add("aspect.%s.%s.desc".formatted(modid, id), Objects.requireNonNull(desc, "desc"));
-        add("aspect.%s.%s.help".formatted(modid, id), Objects.requireNonNull(help, "help"));
-    }
-
-    protected void addWandCap(String wandCapId, String translations) {
-        Objects.requireNonNull(wandCapId, "wandCapId");
-        add("wand.thaumaturge.cap.%s".formatted(wandCapId),
-                Objects.requireNonNull(translations, "translations"));
-    }
-
-    protected void addWandRod(String wandRodId, String translations) {
-        Objects.requireNonNull(wandRodId, "wandRodId");
-        add("wand.thaumaturge.rod.%s".formatted(wandRodId),
                 Objects.requireNonNull(translations, "translations"));
     }
 }
