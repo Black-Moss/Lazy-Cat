@@ -47,8 +47,8 @@ public final class ResearchContext {
 
     public static String iconRef(Object source) {
         Objects.requireNonNull(source, "source");
-        if (source instanceof ResearchIcon(Identifier id, ResearchIcon.Kind kind)) {
-            return kind == ResearchIcon.Kind.FOCUS ? "focus:" + id : id.toString();
+        if (source instanceof ResearchIcon icon) {
+            return icon.kind() == ResearchIcon.Kind.FOCUS ? "focus:" + icon.id() : icon.id().toString();
         }
         return itemRef(source);
     }

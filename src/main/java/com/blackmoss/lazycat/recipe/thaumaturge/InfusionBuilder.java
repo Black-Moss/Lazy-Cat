@@ -14,6 +14,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @SuppressWarnings("unused")
 public final class InfusionBuilder extends AbstractThaumaturgeRecipeBuilder<InfusionBuilder> {
@@ -81,7 +82,7 @@ public final class InfusionBuilder extends AbstractThaumaturgeRecipeBuilder<Infu
     @Override
     protected void build(RecipeOutput output, ResourceKey<Recipe<?>> key) {
         InfusionRecipe recipe = new InfusionRecipe(
-                catalyst, components, buildAspects(), instability, result(), gate());
+                catalyst, components, buildAspects(), instability, Optional.of(result()), Optional.empty(), false, gate());
         RecipeUnlockAdvancementBuilder advancement = new RecipeUnlockAdvancementBuilder();
         applyCriteria(advancement::unlockedBy);
         output.accept(key, recipe, advancement.build(output, key, category()));
